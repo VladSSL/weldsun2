@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f9f9f9">
+<title>Механик 280 MIR · Комплектация</title>
+<style>
+* { box-sizing:border-box }
+:root { font-family:Arial,Helvetica,sans-serif; color:#191a1b; background:#f9f9f9; --red:#ed302e; --bar:clamp(64px,9svh,96px) }
+body,h1,h2,p,figure { margin:0 }
+body { min-height:100svh }
+header { display:flex; align-items:center; justify-content:space-between; margin:0 4vw; height:var(--bar); border-bottom:1px solid #d9dadb }
+.brand { width:clamp(175px,16vw,255px) }
+h1 { display:flex; align-items:center; font-size:clamp(18px,1.5vw,26px); letter-spacing:-.04em }
+h1 span { color:#63666a; font-size:.78em; font-weight:400; letter-spacing:-.015em; margin-right:1em; padding-right:1em; border-right:1px solid #c6c7c8 }
+main { display:grid; place-items:center; min-height:calc(100svh - var(--bar)) }
+.viewport { width:100%; overflow-x:auto; overscroll-behavior-inline:contain }
+#scene { display:block; width:min(98vw,calc((100svh - var(--bar)) * 1.835)); margin:auto; user-select:none }
+#cabinet { cursor:pointer; outline:none; -webkit-tap-highlight-color:transparent; touch-action:manipulation }
+#outline { fill:transparent; stroke:transparent; stroke-linejoin:round; stroke-width:2; vector-effect:non-scaling-stroke; transition:fill .14s,stroke .14s }
+#cabinet:is(:hover,:focus-visible) #outline { fill:#ffb96920; stroke:#f77932; filter:drop-shadow(0 0 5px #ff7318) }
+.marker { fill:var(--red); stroke:white; stroke-width:2 }
+#cabinet:focus-visible .marker { stroke:#15191b; stroke-width:3 }
+#vacant { visibility:hidden; pointer-events:none }
+.away #vacant { visibility:visible }
+.away #cabinet { opacity:0; pointer-events:none }
+.dialog-open { overflow:hidden }
+dialog { position:fixed; inset:0; border:0; margin:0; padding:0; width:100%; height:100%; max-width:none; max-height:none; background:transparent; color:#fff; overflow:hidden }
+dialog[open] { display:grid; place-items:center }
+dialog::backdrop { background:transparent }
+#shade { position:absolute; inset:0; background:#07101473; -webkit-backdrop-filter:blur(7px); backdrop-filter:blur(7px) }
+#card { position:relative; width:min(1054px,94vw); max-height:94dvh; display:grid; grid-template-columns:44% 56%; overflow:auto; border:1px solid #ffffff52; border-radius:26px; box-shadow:0 20px 84px #0005; background:#151b203b; backdrop-filter:blur(22px) saturate(120%); -webkit-backdrop-filter:blur(22px) saturate(120%) }
+figure { background:#f9f9f9f5; display:grid; place-items:center; min-height:min(clamp(424px,43vw,525px),81dvh) }
+#target { width:min(70%,min(25vw,48dvh),260px); aspect-ratio:194/302 }
+#copy { display:flex; flex-direction:column; justify-content:center; padding:56px clamp(28px,3.8vw,52px); background:linear-gradient(135deg,#21292eea,#10171cd6) }
+#model { font-size:clamp(.875rem,1.28vw,1rem); color:#ffa368; text-transform:uppercase; letter-spacing:.1em; font-weight:700 }
+h2 { font-size:clamp(1.65rem,3.46vw,2.55rem); line-height:1.1; letter-spacing:-.04em; margin:18px 0 22px }
+#description { color:#eff1f3; font-size:clamp(1.08rem,1.74vw,1.32rem); line-height:1.5; text-wrap:pretty }
+#description p+p { margin-top:.76em }
+#close { position:absolute; top:12px; right:12px; width:44px; height:44px; border:0; color:#fff; background:none; border-radius:50%; cursor:pointer; display:grid; place-items:center }
+#close:focus-visible { outline:2px solid #ffa368 }
+#close:hover { background:#ffffff1f }
+#flying { position:absolute; pointer-events:none; transform-origin:center; visibility:hidden }
+#flying.moving { visibility:visible }
+@media(max-width:675px) and (orientation:portrait) {
+  .brand { width:112px }
+  h1 { flex-direction:column-reverse; align-items:flex-end; font-size:16px; gap:3px }
+  h1 span { padding:0; border:none; margin:0 }
+  #scene { width:max(100vw,min(196vw,134svh)) }
+  #card { grid-template-columns:100%; border-radius:20px }
+  figure { min-height:0; padding:22px }
+  #target { width:min(42vw,20dvh) }
+  #copy { padding:24px }
+  h2 { margin:10px 0 14px }
+  #description { font-size:1rem; line-height:1.42 }
+  #close,#close:hover { top:8px; right:8px; background:#202529e0 }
+}
+@media(max-height:540px) and (orientation:landscape) {
+  :root { --bar:44px }
+  .brand { width:145px }
+  #copy { padding:32px 20px 22px }
+  #close { top:0; right:0 }
+  h2 { margin:9px 0 12px; font-size:1.45rem }
+  #description { font-size:1rem; line-height:1.32 }
+  #model { font-size:.8rem }
+}
+@media(prefers-reduced-motion:reduce) { #outline { transition:none } }
+</style>
+</head>
+<body>
+<header>
+  <svg class="brand" viewBox="30 29 284 36" role="img" aria-label="МРНК.РФ — доступная расточка и наплавка">
+    <image href="kit.png" width="2048" height="1151"/>
+  </svg>
+  <h1><span>Комплектация</span>Механик 280 MIR</h1>
+</header>
+<main>
+<div class="viewport">
+  <svg id="scene" viewBox="204 148 1632 890" aria-label="Комплектация станка Механик 280 MIR" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <path id="shape" d="M290 344 Q290 342 295 341 L405 318 L405 311 L407 311 L408 314 L431 309 L432 304 L434 304 L434 310 L456 336 L459 333 L461 335 L462 349 L482 368 L475 567 Q475 569 472 570 L342 605 L294 546 Z"/>
+    </defs>
+    <image href="kit.png" width="2048" height="1151"/>
+    <!-- Remove the footprint and the cast shadow while the object is in the dialog. -->
+    <path id="vacant" fill="#f9f9f9" d="M259 327 L445 293 L497 355 L485 531 L543 549 L567 575 L534 585 L532 595 L383 632 L280 590 L264 512 Z"/>
+    <g id="cabinet" tabindex="0" role="button" aria-label="Открыть описание шкафа управления, позиция 4" aria-haspopup="dialog" aria-controls="detail" aria-expanded="false">
+      <use id="outline" href="#shape"/>
+      <circle cx="287.5" cy="485.5" r="34" fill="transparent"/>
+      <circle class="marker" cx="287.5" cy="485.5" r="20"/>
+      <text x="287.5" y="493.5" fill="white" text-anchor="middle" font-size="23" font-weight="bold">4</text>
+    </g>
+  </svg>
+</div>
+</main>
+<dialog id="detail" aria-labelledby="title" aria-describedby="description">
+  <div id="shade"></div>
+  <article id="card">
+    <figure>
+      <svg id="target" viewBox="289 303 194 302" role="img" aria-label="Шкаф управления Механик 280 MIR">
+        <defs>
+          <clipPath id="cut"><use href="#shape"/></clipPath>
+          <clipPath id="side"><path d="M291 466 L306 466 L306 505 L291 505 Z"/></clipPath>
+        </defs>
+        <g id="isolated" clip-path="url(#cut)">
+          <image href="kit.png" width="2048" height="1151"/>
+          <!-- Continue the grey side panel across the printed number on the screenshot. -->
+          <g clip-path="url(#side)"><image href="kit.png" transform="translate(0 -1063) scale(1 3)" width="2048" height="1151"/></g>
+        </g>
+      </svg>
+    </figure>
+    <div id="copy">
+      <div id="model">Механик 280 MIR</div>
+      <h2 id="title">Шкаф управления</h2>
+      <div id="description">
+        <p>В шкафу размещена электроника, которая управляет вращением борштанги и подачей инструмента.</p>
+        <p>На верхней панели расположены кнопки управления, аварийный выключатель и разъёмы для подключения пульта и приводов.</p>
+      </div>
+    </div>
+    <button id="close" type="button" aria-label="Закрыть" autofocus>
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+    </button>
+  </article>
+  <svg id="flying" viewBox="289 303 194 302" aria-hidden="true"><use href="#isolated"/></svg>
+</dialog>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const dialog = $('detail'), cabinet = $('cabinet'), target = $('target'), flying = $('flying');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+let animation = null;
+
+function resetFlight() {
+  if (!animation) return;
+  const old = animation;
+  animation = null;
+  old.effects.forEach(effect => effect.cancel());
+  target.style.opacity = '';
+  flying.classList.remove('moving');
+}
+function finish(closing) {
+  resetFlight();
+  if (!closing) return;
+  document.body.classList.remove('away','dialog-open');
+  cabinet.setAttribute('aria-expanded','false');
+  dialog.close();
+  cabinet.focus({preventScroll:true});
+}
+function play(closing) {
+  if (reduce.matches || !flying.animate) return finish(closing);
+  const origin = $('outline').getBoundingClientRect(), end = target.getBoundingClientRect();
+  if (origin.right < 0 || origin.left > innerWidth || !end.width) return finish(closing);
+  const startX = origin.left + origin.width / 2, startY = origin.top + origin.height / 2;
+  const dx = end.left + end.width / 2 - startX, dy = end.top + end.height / 2 - startY;
+  const lift = Math.min(104,innerHeight * .112,startY * .52);
+  const frames = [];
+  for(let i=0; i<=50; i++) {
+    const t = i/50, v = Math.min(1,Math.max(0,(t-.10)/.85));
+    const smooth = v*v*(3-2*v), arc = Math.sin(t*Math.PI);
+    const x = startX + dx*smooth + Math.min(32,innerWidth*.035)*arc*(dx<0?1:-1);
+    const y = startY + dy*smooth - lift*arc;
+    const scale = (origin.height + (end.height-origin.height)*smooth + arc*Math.min(65,end.height*.38))/end.height;
+    frames.push({transform:'translate3d('+x+'px,'+y+'px,0) scale('+scale+')',
+      filter:'drop-shadow(0 '+(arc*14)+'px '+(arc*13)+'px rgba(0,0,0,'+(arc*.48)+'))'});
+  }
+  Object.assign(flying.style,{width:end.width+'px',height:end.height+'px',left:-end.width/2+'px',top:-end.height/2+'px'});
+  target.style.opacity='0';
+  flying.classList.add('moving');
+  const run = animation = {closing,effects:[]};
+  const add = (el,steps) => run.effects.push(el.animate(steps,{
+    duration:closing?510:710, direction:closing?'reverse':'normal',fill:'both'
+  }));
+  add(flying,frames);
+  add($('shade'),[{opacity:0},{opacity:1,offset:.72},{opacity:1}]);
+  add($('card'),[{opacity:0,transform:'translateY(14px)'},{opacity:0,transform:'translateY(14px)',offset:.24},{opacity:1,transform:'none',offset:.79},{opacity:1}]);
+  add($('copy'),[{opacity:0},{opacity:0,offset:.52},{opacity:1,offset:.94},{opacity:1}]);
+  run.effects[0].onfinish = () => { if(animation===run) finish(closing) };
+}
+function openCard() {
+  if(dialog.open) return;
+  document.body.classList.add('dialog-open','away');
+  cabinet.setAttribute('aria-expanded','true');
+  dialog.showModal();
+  $('card').scrollTop=0;
+  play(false);
+}
+function closeCard() {
+  if(!dialog.open || animation?.closing) return;
+  if(animation) {
+    animation.closing = true;
+    animation.effects[0].onfinish = () => finish(true);
+    animation.effects.forEach(effect=>effect.reverse());
+  } else play(true);
+}
+cabinet.addEventListener('click',openCard);
+cabinet.addEventListener('keydown',e=>{
+  if(e.key==='Enter'||e.key===' ') {e.preventDefault(); if(!e.repeat) openCard()}
+});
+$('shade').addEventListener('click',closeCard);
+$('close').addEventListener('click',closeCard);
+dialog.addEventListener('cancel',e=>{e.preventDefault();closeCard()});
+window.addEventListener('resize',()=>{ if(animation) finish(animation.closing) });
+</script>
+</body>
+</html>
