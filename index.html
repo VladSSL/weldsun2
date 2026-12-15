@@ -7,16 +7,13 @@
 <title>Механик 280 MIR · Комплектация</title>
 <style>
 * { box-sizing:border-box }
-:root { font-family:Arial,Helvetica,sans-serif; color:#191a1b; background:#f9f9f9; --red:#ed302e; --bar:clamp(64px,9svh,96px) }
-body,h1,h2,p,figure { margin:0 }
+:root { font-family:Arial,Helvetica,sans-serif; color:#191a1b; background:#f9f9f9; --red:#ed302e }
+body,h2,p,figure { margin:0 }
 body { min-height:100svh }
-header { display:flex; align-items:center; justify-content:space-between; margin:0 4vw; height:var(--bar); border-bottom:1px solid #d9dadb }
-.brand { width:clamp(175px,16vw,255px) }
-h1 { display:flex; align-items:center; font-size:clamp(18px,1.5vw,26px); letter-spacing:-.04em }
-h1 span { color:#63666a; font-size:.78em; font-weight:400; letter-spacing:-.015em; margin-right:1em; padding-right:1em; border-right:1px solid #c6c7c8 }
-main { display:grid; place-items:center; min-height:calc(100svh - var(--bar)) }
-.viewport { width:100%; overflow-x:auto; overscroll-behavior-inline:contain }
-#scene { display:block; width:min(98vw,calc((100svh - var(--bar)) * 1.835)); margin:auto; user-select:none }
+header svg { display:block; width:100%; overflow:hidden }
+header .compact { display:none }
+main { display:grid; place-items:center; min-height:calc(100svh - 4.6875vw); padding-bottom:clamp(0px,calc(100svh - 50.390625vw),5.81055vw) }
+#scene { display:block; width:min(100%,calc((100svh - 4.6875vw) * 2048 / 936)); user-select:none; overflow:hidden }
 #cabinet { cursor:pointer; outline:none; -webkit-tap-highlight-color:transparent; touch-action:manipulation }
 #outline { fill:transparent; stroke:transparent; stroke-linejoin:round; stroke-width:2; vector-effect:non-scaling-stroke; transition:fill .14s,stroke .14s }
 #cabinet:is(:hover,:focus-visible) #outline { fill:#ffb96920; stroke:#f77932; filter:drop-shadow(0 0 5px #ff7318) }
@@ -31,9 +28,9 @@ dialog[open] { display:grid; place-items:center }
 dialog::backdrop { background:transparent }
 #shade { position:absolute; inset:0; background:#07101473; -webkit-backdrop-filter:blur(7px); backdrop-filter:blur(7px) }
 #card { position:relative; width:min(1054px,94vw); max-height:94dvh; display:grid; grid-template-columns:44% 56%; overflow:auto; border:1px solid #ffffff52; border-radius:26px; box-shadow:0 20px 84px #0005; background:transparent; backdrop-filter:blur(5px) saturate(115%); -webkit-backdrop-filter:blur(5px) saturate(115%) }
-figure { background:rgb(249 249 249 / 82%); display:grid; place-items:center; min-height:min(clamp(424px,43vw,525px),81dvh) }
+figure { background:rgb(249 249 249 / 85%); display:grid; place-items:center; min-height:min(clamp(424px,43vw,525px),81dvh) }
 #target { width:min(70%,min(25vw,48dvh),260px); aspect-ratio:194/302 }
-#copy { display:flex; flex-direction:column; justify-content:center; padding:56px clamp(28px,3.8vw,52px); background:linear-gradient(135deg,rgb(20 29 36 / 82%),rgb(10 17 23 / 82%)) }
+#copy { display:flex; flex-direction:column; justify-content:center; padding:56px clamp(28px,3.8vw,52px); background:linear-gradient(135deg,rgb(20 29 36 / 85%),rgb(10 17 23 / 85%)) }
 #model { font-size:clamp(.875rem,1.28vw,1rem); color:#ffba88; text-transform:uppercase; letter-spacing:.1em; font-weight:700 }
 h2 { font-size:clamp(1.65rem,3.46vw,2.55rem); line-height:1.1; letter-spacing:-.04em; margin:18px 0 22px }
 #description { color:#fff; font-size:clamp(1.08rem,1.74vw,1.32rem); line-height:1.5; text-wrap:pretty }
@@ -44,10 +41,10 @@ h2 { font-size:clamp(1.65rem,3.46vw,2.55rem); line-height:1.1; letter-spacing:-.
 #flying { position:absolute; pointer-events:none; transform-origin:center; visibility:hidden }
 #flying.moving { visibility:visible }
 @media(max-width:675px) and (orientation:portrait) {
-  .brand { width:112px }
-  h1 { flex-direction:column-reverse; align-items:flex-end; font-size:16px; gap:3px }
-  h1 span { padding:0; border:none; margin:0 }
-  #scene { width:max(100vw,min(196vw,134svh)) }
+  header .wide { display:none }
+  header .compact { display:block }
+  main { min-height:calc(100svh - 19.065vw); padding-bottom:0 }
+  #scene { width:100% }
   #card { grid-template-columns:100%; border-radius:20px }
   figure { min-height:0; padding:22px }
   #target { width:min(42vw,20dvh) }
@@ -57,8 +54,6 @@ h2 { font-size:clamp(1.65rem,3.46vw,2.55rem); line-height:1.1; letter-spacing:-.
   #close,#close:hover { top:8px; right:8px; background:#202529e0 }
 }
 @media(max-height:540px) and (orientation:landscape) {
-  :root { --bar:44px }
-  .brand { width:145px }
   #copy { padding:32px 20px 22px }
   #close { top:0; right:0 }
   h2 { margin:9px 0 12px; font-size:1.45rem }
@@ -69,19 +64,25 @@ h2 { font-size:clamp(1.65rem,3.46vw,2.55rem); line-height:1.1; letter-spacing:-.
 </style>
 </head>
 <body>
-<header>
-  <svg class="brand" viewBox="30 29 284 36" role="img" aria-label="МРНК.РФ — доступная расточка и наплавка">
+<header aria-label="МРНК.РФ — доступная расточка и наплавка. 8 800 600 88 89">
+  <!-- Preserve the original header artwork. Only the cabinet is interactive. -->
+  <svg class="wide" viewBox="0 0 2048 96" aria-hidden="true">
     <image href="kit.png" width="2048" height="1151"/>
   </svg>
-  <h1><span>Комплектация</span>Механик 280 MIR</h1>
+  <svg class="compact" viewBox="0 0 1112 212" aria-hidden="true">
+    <svg x="0" y="0" width="780" height="90" viewBox="0 0 780 90"><image href="kit.png" width="2048" height="1151"/></svg>
+    <svg x="796" y="0" width="300" height="90" viewBox="924 0 300 90"><image href="kit.png" width="2048" height="1151"/></svg>
+    <svg x="14" y="84" width="1082" height="130" viewBox="1224 0 802 96" preserveAspectRatio="none"><image href="kit.png" width="2048" height="1151"/></svg>
+  </svg>
 </header>
 <main>
-<div class="viewport">
-  <svg id="scene" viewBox="204 148 1632 890" aria-label="Комплектация станка Механик 280 MIR" xmlns="http://www.w3.org/2000/svg">
+  <svg id="scene" viewBox="0 96 2048 936" aria-label="Комплектация станка Механик 280 MIR" xmlns="http://www.w3.org/2000/svg">
     <defs>
       <path id="shape" d="M290 344 Q290 342 295 341 L405 318 L405 311 L407 311 L408 314 L431 309 L432 304 L434 304 L434 310 L456 336 L459 333 L461 335 L462 349 L482 368 L475 567 Q475 569 472 570 L342 605 L294 546 Z"/>
     </defs>
     <image href="kit.png" width="2048" height="1151"/>
+    <rect x="2040" y="96" width="8" height="936" fill="#f9f9f9"/>
+    <rect x="1840" y="985" width="200" height="47" fill="#f9f9f9"/>
     <!-- Remove the footprint and the cast shadow while the object is in the dialog. -->
     <path id="vacant" fill="#f9f9f9" d="M259 327 L445 293 L497 355 L485 531 L543 549 L567 575 L534 585 L532 595 L383 632 L280 590 L264 512 Z"/>
     <g id="cabinet" tabindex="0" role="button" aria-label="Открыть описание шкафа управления, позиция 4" aria-haspopup="dialog" aria-controls="detail" aria-expanded="false">
@@ -91,7 +92,6 @@ h2 { font-size:clamp(1.65rem,3.46vw,2.55rem); line-height:1.1; letter-spacing:-.
       <text x="287.5" y="493.5" fill="white" text-anchor="middle" font-size="23" font-weight="bold">4</text>
     </g>
   </svg>
-</div>
 </main>
 <dialog id="detail" aria-labelledby="title" aria-describedby="description">
   <div id="shade"></div>
